@@ -1,0 +1,651 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloraBella | Florería</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            <span>✿</span>
+            FloraBella
+        </div>
+
+        <nav id="navbar">
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Flores</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <button class="cart-button" onclick="openCart()">
+            🛒 <span id="cart-count">0</span>
+        </button>
+
+        <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-content">
+
+            <p class="small-title">FLORES QUE HABLAN POR TI</p>
+
+            <h1>
+                Momentos que
+                <span>florecen</span>
+            </h1>
+
+            <p>
+                Creamos arreglos florales únicos para convertir
+                cada ocasión en un recuerdo inolvidable.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#productos" class="btn primary">
+                    Ver colección
+                </a>
+
+                <a href="#contacto" class="btn secondary">
+                    Contáctanos
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-flower">
+            🌷
+        </div>
+
+    </section>
+
+
+    <!-- ================= CATEGORÍAS ================= -->
+
+    <section class="categories">
+
+        <div class="category">
+            <span>🌹</span>
+            <h3>Rosas</h3>
+            <p>Elegancia y amor</p>
+        </div>
+
+        <div class="category">
+            <span>🌷</span>
+            <h3>Tulipanes</h3>
+            <p>Color y alegría</p>
+        </div>
+
+        <div class="category">
+            <span>🌻</span>
+            <h3>Girasoles</h3>
+            <p>Energía positiva</p>
+        </div>
+
+        <div class="category">
+            <span>💐</span>
+            <h3>Arreglos</h3>
+            <p>Diseños exclusivos</p>
+        </div>
+
+    </section>
+
+
+    <!-- ================= PRODUCTOS ================= -->
+
+    <section class="products-section" id="productos">
+
+        <div class="section-header">
+
+            <p class="small-title">NUESTRA COLECCIÓN</p>
+
+            <h2>Flores para cada momento</h2>
+
+            <p>
+                Descubre nuestros arreglos preparados
+                especialmente para ti.
+            </p>
+
+        </div>
+
+
+        <div class="filters">
+
+            <button class="filter active" onclick="filterProducts('todos', this)">
+                Todos
+            </button>
+
+            <button class="filter" onclick="filterProducts('rosas', this)">
+                Rosas
+            </button>
+
+            <button class="filter" onclick="filterProducts('arreglos', this)">
+                Arreglos
+            </button>
+
+            <button class="filter" onclick="filterProducts('regalos', this)">
+                Regalos
+            </button>
+
+        </div>
+
+
+        <div class="products" id="products-container">
+
+            <!-- PRODUCTO 1 -->
+
+            <article class="product-card" data-category="rosas">
+
+                <div class="product-image pink">
+                    🌹
+                    <span class="badge">Popular</span>
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">ROSAS</p>
+
+                    <h3>Romance Rosado</h3>
+
+                    <p>
+                        Hermoso ramo de rosas rosadas
+                        cuidadosamente seleccionadas.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>S/ 89.90</strong>
+
+                        <button onclick="addToCart('Romance Rosado', 89.90)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCTO 2 -->
+
+            <article class="product-card" data-category="arreglos">
+
+                <div class="product-image purple">
+                    💐
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">ARREGLOS</p>
+
+                    <h3>Jardín Encantado</h3>
+
+                    <p>
+                        Combinación de flores frescas
+                        con un diseño elegante.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>S/ 119.90</strong>
+
+                        <button onclick="addToCart('Jardín Encantado', 119.90)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCTO 3 -->
+
+            <article class="product-card" data-category="rosas">
+
+                <div class="product-image red">
+                    ❤️
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">ROSAS</p>
+
+                    <h3>Pasión Roja</h3>
+
+                    <p>
+                        Rosas rojas premium para expresar
+                        sentimientos especiales.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>S/ 99.90</strong>
+
+                        <button onclick="addToCart('Pasión Roja', 99.90)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCTO 4 -->
+
+            <article class="product-card" data-category="regalos">
+
+                <div class="product-image yellow">
+                    🌻
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">REGALOS</p>
+
+                    <h3>Sunny Love</h3>
+
+                    <p>
+                        Girasoles acompañados de un
+                        detalle sorpresa.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>S/ 109.90</strong>
+
+                        <button onclick="addToCart('Sunny Love', 109.90)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCTO 5 -->
+
+            <article class="product-card" data-category="arreglos">
+
+                <div class="product-image cream">
+                    🌸
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">ARREGLOS</p>
+
+                    <h3>Primavera</h3>
+
+                    <p>
+                        Flores delicadas en tonos suaves
+                        y naturales.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>S/ 129.90</strong>
+
+                        <button onclick="addToCart('Primavera', 129.90)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCTO 6 -->
+
+            <article class="product-card" data-category="regalos">
+
+                <div class="product-image green">
+                    🎁
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">REGALOS</p>
+
+                    <h3>Amor & Dulzura</h3>
+
+                    <p>
+                        Flores frescas acompañadas
+                        de chocolates.
+                    </p>
+
+                    <div class="product-bottom">
+
+                        <strong>S/ 139.90</strong>
+
+                        <button onclick="addToCart('Amor & Dulzura', 139.90)">
+                            + Agregar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= NOSOTROS ================= -->
+
+    <section class="about" id="nosotros">
+
+        <div class="about-flower">
+            🌺
+        </div>
+
+        <div class="about-content">
+
+            <p class="small-title">SOBRE FLORABELLA</p>
+
+            <h2>
+                Más que flores,
+                <span>creamos emociones.</span>
+            </h2>
+
+            <p>
+                En FloraBella creemos que cada flor cuenta una historia.
+                Nuestro equipo selecciona cuidadosamente cada flor para
+                crear arreglos únicos y llenos de significado.
+            </p>
+
+            <p>
+                Trabajamos con flores frescas y diseños personalizados
+                para cumpleaños, aniversarios, celebraciones y
+                momentos especiales.
+            </p>
+
+            <div class="stats">
+
+                <div>
+                    <strong>5+</strong>
+                    <span>Años de experiencia</span>
+                </div>
+
+                <div>
+                    <strong>2K+</strong>
+                    <span>Clientes felices</span>
+                </div>
+
+                <div>
+                    <strong>100%</strong>
+                    <span>Flores frescas</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SERVICIOS ================= -->
+
+    <section class="services" id="servicios">
+
+        <div class="section-header">
+
+            <p class="small-title">NUESTROS SERVICIOS</p>
+
+            <h2>Todo para hacer especial tu momento</h2>
+
+        </div>
+
+
+        <div class="services-grid">
+
+            <div class="service">
+                <div>🚚</div>
+                <h3>Delivery</h3>
+                <p>
+                    Entregamos tus flores cuidadosamente
+                    preparadas hasta tu puerta.
+                </p>
+            </div>
+
+            <div class="service">
+                <div>💐</div>
+                <h3>Diseños personalizados</h3>
+                <p>
+                    Creamos arreglos según tus gustos,
+                    colores y ocasión.
+                </p>
+            </div>
+
+            <div class="service">
+                <div>🎁</div>
+                <h3>Regalos especiales</h3>
+                <p>
+                    Complementa tus flores con
+                    chocolates y detalles.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TESTIMONIOS ================= -->
+
+    <section class="testimonials">
+
+        <div class="section-header">
+
+            <p class="small-title">CLIENTES FELICES</p>
+
+            <h2>Lo que dicen de nosotros</h2>
+
+        </div>
+
+
+        <div class="testimonial-grid">
+
+            <div class="testimonial">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    “El arreglo quedó hermoso. La presentación
+                    fue increíble y las flores llegaron frescas.”
+                </p>
+
+                <strong>— Valeria M.</strong>
+
+            </div>
+
+
+            <div class="testimonial">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    “Me encantó el diseño y la atención.
+                    Definitivamente volveré a comprar.”
+                </p>
+
+                <strong>— Andrea R.</strong>
+
+            </div>
+
+
+            <div class="testimonial">
+
+                <div class="stars">★★★★★</div>
+
+                <p>
+                    “El regalo llegó a tiempo y fue exactamente
+                    como lo había imaginado.”
+                </p>
+
+                <strong>— Daniela P.</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONTACTO ================= -->
+
+    <section class="contact" id="contacto">
+
+        <div class="contact-content">
+
+            <p class="small-title">CONTÁCTANOS</p>
+
+            <h2>
+                ¿Tienes una ocasión especial?
+            </h2>
+
+            <p>
+                Cuéntanos qué necesitas y te ayudaremos
+                a crear el arreglo perfecto.
+            </p>
+
+            <div class="contact-info">
+
+                <p>📱 +51 999 999 999</p>
+
+                <p>📧 hola@florabella.com</p>
+
+                <p>📍 Lima, Perú</p>
+
+            </div>
+
+        </div>
+
+
+        <form id="contact-form">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Tu nombre"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Tu correo"
+                required
+            >
+
+            <textarea
+                id="message"
+                rows="5"
+                placeholder="¿En qué podemos ayudarte?"
+                required
+            ></textarea>
+
+            <button type="submit" class="btn primary">
+                Enviar mensaje
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+            ✿ FloraBella
+        </div>
+
+        <p>
+            Flores que hablan por ti.
+        </p>
+
+        <div class="social">
+
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">TikTok</a>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 FloraBella. Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+
+    <!-- ================= CARRITO ================= -->
+
+    <div class="cart-overlay" id="cart-overlay">
+
+        <div class="cart">
+
+            <button class="close-cart" onclick="closeCart()">
+                ×
+            </button>
+
+            <h2>Tu carrito</h2>
+
+            <div id="cart-items"></div>
+
+            <div class="cart-total">
+
+                <span>Total</span>
+
+                <strong id="cart-total">
+                    S/ 0.00
+                </strong>
+
+            </div>
+
+            <button class="checkout" onclick="checkout()">
+                Finalizar pedido
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
